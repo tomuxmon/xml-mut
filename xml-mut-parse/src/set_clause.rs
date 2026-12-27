@@ -1,11 +1,11 @@
 use crate::where_clause::value_path;
 use nom::{
+    IResult, Parser,
     bytes::complete::{tag_no_case, take_till},
     character::complete::{char, multispace0, multispace1},
     combinator::opt,
     multi::separated_list1,
     sequence::delimited,
-    IResult, Parser,
 };
 use xml_mut_data::{SetClause, ValueAssignment, ValueVariant};
 
@@ -14,7 +14,7 @@ pub fn literal_quoted_string(s: &str) -> IResult<&str, &str> {
     Ok((s, res))
 }
 
-pub fn value_variant(s: &str) -> IResult<&str, ValueVariant> {
+pub fn value_variant(s: &str) -> IResult<&str, ValueVariant<'_>> {
     let (s, maybe_p_node_exists) = opt(value_path).parse(s)?;
     Ok(if let Some(p_node_exists) = maybe_p_node_exists {
         (s, ValueVariant::Selector(p_node_exists))
@@ -24,7 +24,7 @@ pub fn value_variant(s: &str) -> IResult<&str, ValueVariant> {
     })
 }
 
-pub fn value_assignment(s: &str) -> IResult<&str, ValueAssignment> {
+pub fn value_assignment(s: &str) -> IResult<&str, ValueAssignment<'_>> {
     let (s, target) = value_path(s)?;
     let (s, _) = multispace1(s)?;
     let (s, _) = tag_no_case("=")(s)?;
@@ -41,7 +41,7 @@ pub fn comma_surounded_mulispace01(s: &str) -> IResult<&str, &str> {
     Ok((s, and_word))
 }
 
-pub fn set_clause(s: &str) -> IResult<&str, SetClause> {
+pub fn set_clause(s: &str) -> IResult<&str, SetClause<'_>> {
     let (s, set_word) = tag_no_case("set")(s)?;
     let (s, _) = multispace1(s)?;
     let (s, assignments) =

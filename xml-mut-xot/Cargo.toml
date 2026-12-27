@@ -2,8 +2,8 @@
 name = "xml-mut-xot"
 version = "0.1.0"
 authors = ["Tomas Dambrauskas <tomas.sql@proton.me>"]
-edition = "2021"
+edition = "2024"
 
 [dependencies]
-xot = "0.28.0"
+xot = "0.31.2"
 xml-mut-data = { path = "../xml-mut-data" }

@@ -89,13 +89,13 @@ impl<'a> SetClause<'a> {
             // not exist and it would be constructed
             // no need to imply predicate on it
 
-            if let ValueVariant::Selector(value_path) = &assignment.source {
-                if !value_path.node_path.is_empty() {
-                    predicates.push(Predicate::Exists(PredicateExists {
-                        exists_word: "exists",
-                        path: PathVariant::Value(value_path.clone()),
-                    }));
-                }
+            if let ValueVariant::Selector(value_path) = &assignment.source
+                && !value_path.node_path.is_empty()
+            {
+                predicates.push(Predicate::Exists(PredicateExists {
+                    exists_word: "exists",
+                    path: PathVariant::Value(value_path.clone()),
+                }));
             }
         }
         predicates

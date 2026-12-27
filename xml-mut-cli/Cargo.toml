@@ -8,20 +8,18 @@ Define your simple XML transformations in an easy and readable way.
 """
 keywords = ["xml", "mutation", "dsl", "transform"]
 documentation = "https://github.com/tomuxmon/xml-mut"
-homepage = "https://github.com/tomuxmon/xml-mut"
 repository = "https://github.com/tomuxmon/xml-mut"
 license = "MIT OR Apache-2.0"
-edition = "2021"
+edition = "2024"
 
 [[bin]]
 name = "xml-mut"
 path = "src/main.rs"
 
 [dependencies]
-itertools = "0.14.0"
-xot = "0.28.0"
-clap = { version = "4.5.4", features = ["derive"] }
-walkdir = "2.5.0"
+xot = "0.31.2"
+clap = { version = "4.6.10", features = ["derive"] }
+walkdir = "3.1.1"
 xml-mut-data = { path = "../xml-mut-data" }
 xml-mut-parse = { path = "../xml-mut-parse" }
 xml-mut-xot = { path = "../xml-mut-xot" }

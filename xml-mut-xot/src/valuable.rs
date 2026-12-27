@@ -17,7 +17,7 @@ pub trait Valueable {
         }
     }
     fn add_sub_tree(&self, node: Node, path: &ValuePath, value: String)
-        -> Result<Operation, Error>;
+    -> Result<Operation, Error>;
     fn assign(&self, node: Node, assignment: &ValueAssignment) -> Result<Operation, Error>;
     fn delete(&self, node: Node, path_variant: &PathVariant) -> Result<Operation, Error>;
     fn get_operations(&self, node: Node, mutation: &Mutation) -> Result<Vec<Operation>, Error>;
@@ -54,7 +54,7 @@ impl Valueable for Xot {
                 Error::AssignmentSourceValueNotFound(format!(
                     "Node {:?} does not contain a sub node at {:?}.",
                     self.get_name(node).unwrap_or("noname"),
-                    &assignment.source
+                    assignment.source
                 )),
             )?
             .to_string();

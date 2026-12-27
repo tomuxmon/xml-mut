@@ -2,7 +2,7 @@
 name = "xml-mut-parse"
 version = "0.1.0"
 authors = ["Tomas Dambrauskas <tomas.sql@proton.me>"]
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 nom = "8.0.0"

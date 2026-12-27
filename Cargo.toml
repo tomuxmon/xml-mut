@@ -1,4 +1,4 @@
 [workspace]
 members = ["xml-mut-parse", "xml-mut-cli", "xml-mut-xot", "xml-mut-data"]
 
-resolver = "2"
+resolver = "3"

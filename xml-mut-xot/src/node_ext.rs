@@ -14,19 +14,11 @@ pub trait NodeExtensions {
 impl NodeExtensions for Xot {
     fn tail_text_node(&self, node: Node) -> Option<Node> {
         let node = self.next_sibling(node)?;
-        if self.is_text(node) {
-            Some(node)
-        } else {
-            None
-        }
+        if self.is_text(node) { Some(node) } else { None }
     }
     fn text_node(&self, node: Node) -> Option<Node> {
         let node = self.first_child(node)?;
-        if self.is_text(node) {
-            Some(node)
-        } else {
-            None
-        }
+        if self.is_text(node) { Some(node) } else { None }
     }
     fn is_element_with_name(&self, node: Node, name: &str) -> bool {
         let element = ok_or_return_false!(self.element(node)); // element access panics! unreachable!("Try to access a freed node")
@@ -51,14 +43,9 @@ impl NodeExtensions for Xot {
     fn find_first_child_element(&self, node: Node, node_path: &[&str]) -> Option<Node> {
         let mut current_node = node;
         for &name in node_path {
-            if let Some(child_node) = self
+            current_node = self
                 .children(current_node)
-                .find(|n| self.is_element_with_name(*n, name))
-            {
-                current_node = child_node;
-            } else {
-                return None;
-            }
+                .find(|n| self.is_element_with_name(*n, name))?;
         }
         Some(current_node)
     }
