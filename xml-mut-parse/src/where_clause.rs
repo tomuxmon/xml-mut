@@ -1,7 +1,10 @@
-use crate::{get_clause::node_path, set_clause::value_variant};
+use crate::{
+    get_clause::{is_valid_in_xml_node_name, node_path},
+    set_clause::value_variant,
+};
 use nom::{
     IResult, Parser,
-    bytes::complete::{tag, tag_no_case, take_till},
+    bytes::complete::{tag, tag_no_case, take_while1},
     character::complete::multispace1,
     combinator::opt,
     multi::separated_list1,
@@ -14,7 +17,7 @@ use xml_mut_data::{
 pub fn value_source<'a>(s: &'a str) -> IResult<&'a str, ValueSelector<'a>> {
     let (s, _) = tag("[")(s)?;
     let (s, at) = opt(tag("@")).parse(s)?;
-    let (s, name) = take_till(|c: char| c == ']')(s)?;
+    let (s, name) = take_while1(is_valid_in_xml_node_name)(s)?;
     let (s, _) = tag("]")(s)?;
 
     Ok(if at.is_some() {
