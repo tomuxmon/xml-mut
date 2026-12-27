@@ -5,7 +5,7 @@ use nom::{
 };
 use xml_mut_data::DeleteClause;
 
-pub fn delete_clause(s: &str) -> IResult<&str, DeleteClause<'_>> {
+pub fn delete_clause<'a>(s: &'a str) -> IResult<&'a str, DeleteClause<'a>> {
     let (s, delete_word) = tag_no_case("delete")(s)?;
     let (s, _) = multispace1(s)?;
     let (s, targets) = separated_list1(comma_surounded_mulispace01, path_variant).parse(s)?;

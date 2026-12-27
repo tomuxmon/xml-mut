@@ -14,7 +14,7 @@ pub fn literal_quoted_string(s: &str) -> IResult<&str, &str> {
     Ok((s, res))
 }
 
-pub fn value_variant(s: &str) -> IResult<&str, ValueVariant<'_>> {
+pub fn value_variant<'a>(s: &'a str) -> IResult<&'a str, ValueVariant<'a>> {
     let (s, maybe_p_node_exists) = opt(value_path).parse(s)?;
     Ok(if let Some(p_node_exists) = maybe_p_node_exists {
         (s, ValueVariant::Selector(p_node_exists))
@@ -24,7 +24,7 @@ pub fn value_variant(s: &str) -> IResult<&str, ValueVariant<'_>> {
     })
 }
 
-pub fn value_assignment(s: &str) -> IResult<&str, ValueAssignment<'_>> {
+pub fn value_assignment<'a>(s: &'a str) -> IResult<&'a str, ValueAssignment<'a>> {
     let (s, target) = value_path(s)?;
     let (s, _) = multispace1(s)?;
     let (s, _) = tag_no_case("=")(s)?;
@@ -41,7 +41,7 @@ pub fn comma_surounded_mulispace01(s: &str) -> IResult<&str, &str> {
     Ok((s, and_word))
 }
 
-pub fn set_clause(s: &str) -> IResult<&str, SetClause<'_>> {
+pub fn set_clause<'a>(s: &'a str) -> IResult<&'a str, SetClause<'a>> {
     let (s, set_word) = tag_no_case("set")(s)?;
     let (s, _) = multispace1(s)?;
     let (s, assignments) =

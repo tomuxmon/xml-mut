@@ -16,7 +16,7 @@ fn block_comment(s: &str) -> IResult<&str, &str> {
 
 // TODO: impl line comment
 
-pub fn statement(s: &str) -> IResult<&str, Statement<'_>> {
+pub fn statement<'a>(s: &'a str) -> IResult<&'a str, Statement<'a>> {
     let (s, comment) = opt(block_comment).parse(s)?;
     if let Some(comment) = comment {
         return Ok((s, Statement::Comment(comment)));
@@ -25,7 +25,7 @@ pub fn statement(s: &str) -> IResult<&str, Statement<'_>> {
     Ok((s, Statement::Mutation(res)))
 }
 
-pub fn xml_mut_grammar(s: &str) -> IResult<&str, XmlMutGrammar<'_>> {
+pub fn xml_mut_grammar<'a>(s: &'a str) -> IResult<&'a str, XmlMutGrammar<'a>> {
     let (s, _) = multispace0(s)?;
     let (s, statements) = separated_list1(multispace1, statement).parse(s)?;
     let (s, _) = multispace0(s)?;

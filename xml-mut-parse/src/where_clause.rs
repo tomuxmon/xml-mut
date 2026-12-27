@@ -11,7 +11,7 @@ use xml_mut_data::{
     WhereClause,
 };
 
-pub fn value_source(s: &str) -> IResult<&str, ValueSelector<'_>> {
+pub fn value_source<'a>(s: &'a str) -> IResult<&'a str, ValueSelector<'a>> {
     let (s, _) = tag("[")(s)?;
     let (s, at) = opt(tag("@")).parse(s)?;
     let (s, name) = take_till(|c: char| c == ']')(s)?;
@@ -34,7 +34,7 @@ pub fn value_source(s: &str) -> IResult<&str, ValueSelector<'_>> {
     })
 }
 
-pub fn value_path(s: &str) -> IResult<&str, ValuePath<'_>> {
+pub fn value_path<'a>(s: &'a str) -> IResult<&'a str, ValuePath<'a>> {
     let (s, node_path) = opt(node_path).parse(s)?;
     let (s, source) = value_source(s)?;
     Ok(if let Some(node_path) = node_path {
@@ -57,7 +57,7 @@ pub fn value_path(s: &str) -> IResult<&str, ValuePath<'_>> {
 }
 
 // TODO: non desttructive parse of node path or value selector
-pub fn path_variant(s: &str) -> IResult<&str, PathVariant<'_>> {
+pub fn path_variant<'a>(s: &'a str) -> IResult<&'a str, PathVariant<'a>> {
     let (s, value) = opt(value_path).parse(s)?;
     if let Some(value) = value {
         Ok((s, PathVariant::Value(value)))
@@ -67,7 +67,7 @@ pub fn path_variant(s: &str) -> IResult<&str, PathVariant<'_>> {
     }
 }
 
-pub fn predicate_node_exists(s: &str) -> IResult<&str, PredicateExists<'_>> {
+pub fn predicate_node_exists<'a>(s: &'a str) -> IResult<&'a str, PredicateExists<'a>> {
     let (s, exists_word) = tag_no_case("exists")(s)?;
     let (s, _) = multispace1(s)?;
     let (s, path) = path_variant(s)?;
@@ -75,7 +75,7 @@ pub fn predicate_node_exists(s: &str) -> IResult<&str, PredicateExists<'_>> {
     Ok((s, PredicateExists { exists_word, path }))
 }
 
-pub fn predicate_equals(s: &str) -> IResult<&str, PredicateEquals<'_>> {
+pub fn predicate_equals<'a>(s: &'a str) -> IResult<&'a str, PredicateEquals<'a>> {
     let (s, left_side) = value_path(s)?;
     let (s, _) = multispace1(s)?;
     let (s, _) = tag("==")(s)?;
@@ -91,7 +91,7 @@ pub fn predicate_equals(s: &str) -> IResult<&str, PredicateEquals<'_>> {
     ))
 }
 
-pub fn predicate(s: &str) -> IResult<&str, Predicate<'_>> {
+pub fn predicate<'a>(s: &'a str) -> IResult<&'a str, Predicate<'a>> {
     let (s, maybe_p_node_exists) = opt(predicate_node_exists).parse(s)?;
 
     Ok(if let Some(p_node_exists) = maybe_p_node_exists {
@@ -110,7 +110,7 @@ fn and_surounded_mulispace1(s: &str) -> IResult<&str, &str> {
     Ok((s, and_word))
 }
 
-pub fn where_clause(s: &str) -> IResult<&str, WhereClause<'_>> {
+pub fn where_clause<'a>(s: &'a str) -> IResult<&'a str, WhereClause<'a>> {
     let (s, where_word) = tag_no_case("where")(s)?;
     let (s, _) = multispace1(s)?;
     let (s, predicates) = separated_list1(and_surounded_mulispace1, predicate).parse(s)?;
