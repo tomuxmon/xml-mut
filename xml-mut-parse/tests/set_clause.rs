@@ -9,6 +9,13 @@ fn parse_literal_quoted_string() {
 }
 
 #[test]
+fn parse_literal_quoted_empty_string() {
+    let (rem, b) = literal_quoted_string("\"\"").expect("could not parse empty quoted string");
+    assert_eq!(rem, "");
+    assert_eq!(b, "");
+}
+
+#[test]
 fn parse_value_variant_1() {
     let fragment = "r/tron[@morka]";
     let (_, b) = value_variant(fragment).expect("could not parse value variant");

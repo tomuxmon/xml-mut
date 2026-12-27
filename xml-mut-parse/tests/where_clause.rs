@@ -124,3 +124,32 @@ fn parse_where_clause_2() {
     assert_eq!(w.where_word, "WhErE");
     assert_eq!(w.predicates.len(), 1);
 }
+
+#[test]
+fn parse_value_selector_empty_attribute_fails() {
+    assert!(value_source("[@]").is_err());
+}
+
+#[test]
+fn parse_value_selector_empty_brackets_fails() {
+    assert!(value_source("[]").is_err());
+}
+
+#[test]
+fn parse_value_selector_whitespace_attribute_fails() {
+    assert!(value_source("[@ ]").is_err());
+    assert!(value_source("[@foo bar]").is_err());
+}
+
+#[test]
+fn parse_value_selector_invalid_char_attribute_fails() {
+    assert!(value_source("[@a=b]").is_err());
+}
+
+#[test]
+fn parse_value_selector_namespaced_attribute() {
+    let (rem, selector) =
+        value_source("[@xml:space]").expect("could not parse namespaced attribute selector");
+    assert_eq!(rem, "");
+    assert_eq!(selector, ValueSelector::Attribute("xml:space"));
+}
