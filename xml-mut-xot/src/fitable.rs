@@ -45,7 +45,7 @@ impl Fitable for Xot {
                 let sibling = ok_or_return_false!(self.next_sibling(node));
                 self.is_text(sibling)
             }
-            ValueSelector::Name => true,
+            ValueSelector::Name | ValueSelector::Node => true,
         }
     }
 

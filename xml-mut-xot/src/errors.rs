@@ -7,6 +7,7 @@ pub enum Error {
     NotAnElement,
     NotATextNode,
     DeleteNameIsInvalid,
+    SetNodeIsInvalid,
     XotError(xot::Error),
     AssignmentSourceValueNotFound(String),
     NothingToAdd,
@@ -30,6 +31,7 @@ impl fmt::Display for Error {
             Error::NotAnElement => write!(f, "The node is not an element."),
             Error::NotATextNode => write!(f, "The node is not a text node."),
             Error::DeleteNameIsInvalid => write!(f, "The delete name is invalid."),
+            Error::SetNodeIsInvalid => write!(f, "The set node is invalid."),
             Error::XotError(err) => write!(f, "Xot error: {}", err),
             Error::AssignmentSourceValueNotFound(name) => {
                 write!(

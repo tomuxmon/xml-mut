@@ -19,6 +19,7 @@ pub enum ValueSelector<'a> {
     Text,
     Tail,
     Name,
+    Node,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

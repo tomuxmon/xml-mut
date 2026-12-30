@@ -1,0 +1,8 @@
+<root>
+  <data name="some">
+      <value>blah</value>
+  </data>
+  <data name="other">
+      <value>keep</value>
+  </data>
+</root>

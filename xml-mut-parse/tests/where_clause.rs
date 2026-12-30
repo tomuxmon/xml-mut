@@ -153,3 +153,14 @@ fn parse_value_selector_namespaced_attribute() {
     assert_eq!(rem, "");
     assert_eq!(selector, ValueSelector::Attribute("xml:space"));
 }
+
+#[test]
+fn parse_value_selector_node() {
+    let (rem, selector) = value_source("[Node]").expect("could not parse [Node] selector");
+    assert_eq!(rem, "");
+    assert_eq!(selector, ValueSelector::Node);
+
+    let (rem, selector) = value_source("[node]").expect("could not parse [node] selector");
+    assert_eq!(rem, "");
+    assert_eq!(selector, ValueSelector::Node);
+}
