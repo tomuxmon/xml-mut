@@ -37,6 +37,7 @@ impl Valueable for Xot {
             ValueSelector::Text => self.first_child(node).and_then(|t| self.text_str(t)),
             ValueSelector::Tail => self.next_sibling(node).and_then(|t| self.text_str(t)),
             ValueSelector::Name => self.get_name(node),
+            ValueSelector::Node => None,
         }
     }
 
@@ -47,6 +48,10 @@ impl Valueable for Xot {
 
     // TODO: specialized  AssignError and map it in call site
     fn assign(&self, node: Node, assignment: &ValueAssignment) -> Result<Operation, Error> {
+        if assignment.target.selector == ValueSelector::Node {
+            return Err(Error::SetNodeIsInvalid);
+        }
+
         let value = self
             .get_value_of(node, &assignment.source)
             .ok_or(
@@ -89,6 +94,9 @@ impl Valueable for Xot {
                 }
             }
             ValueSelector::Name => Operation::SetName(OpSetName { node, name: value }),
+            ValueSelector::Node => {
+                unreachable!("already checked and returned Error::SetNodeIsInvalid")
+            }
         };
 
         Ok(op)
@@ -100,6 +108,10 @@ impl Valueable for Xot {
         path: &ValuePath,
         value: String,
     ) -> Result<Operation, Error> {
+        if path.selector == ValueSelector::Node {
+            return Err(Error::SetNodeIsInvalid);
+        }
+
         let mut node = node;
         let mut path_vec = path.node_path.to_vec();
         path_vec.reverse();
@@ -133,6 +145,9 @@ impl Valueable for Xot {
             ValueSelector::Text => SubOperation::AddText(value),
             ValueSelector::Tail => SubOperation::AddTailText(value),
             ValueSelector::Name => SubOperation::None,
+            ValueSelector::Node => {
+                unreachable!("already checked and returned Error::SetNodeIsInvalid")
+            }
         };
 
         Ok(Operation::AddSubTree(OpAddSubTree {
@@ -179,6 +194,7 @@ impl Valueable for Xot {
                     ))?;
                     Operation::SetText(OpSetText { node, value })
                 }
+                ValueSelector::Node => Operation::DeleteNode(OpDeleteNode { node }),
                 ValueSelector::Name => {
                     unreachable!("already checked and returned Error::DeleteNameIsInvalid")
                 }

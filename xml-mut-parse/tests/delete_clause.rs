@@ -40,3 +40,30 @@ fn parse_delete_clause_02() {
         })
     );
 }
+
+#[test]
+fn parse_delete_clause_node() {
+    let fragment = "delete [Node], value[node]";
+    let (rem, b) = delete_clause(fragment).expect("could not parse delete [Node] statement");
+    assert_eq!(rem, "");
+    assert_eq!(b.delete_word, "delete");
+    assert_eq!(b.targets.len(), 2);
+
+    assert_eq!(
+        b.targets[0],
+        PathVariant::Value(ValuePath {
+            node_path: NodePath { path: vec![] },
+            selector: ValueSelector::Node
+        })
+    );
+
+    assert_eq!(
+        b.targets[1],
+        PathVariant::Value(ValuePath {
+            node_path: NodePath {
+                path: vec!["value"]
+            },
+            selector: ValueSelector::Node
+        })
+    );
+}

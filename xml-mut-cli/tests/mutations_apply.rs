@@ -102,3 +102,12 @@ fn package_ref_version_single_line() {
         "tests/package_ref_version_single_line/out.xml",
     );
 }
+
+#[test]
+fn delete_node_mutation() {
+    with_input_expect_xml_mutation_output(
+        "tests/delete_node/in.xml",
+        "tests/delete_node/mut.xmlmut",
+        "tests/delete_node/out.xml",
+    );
+}

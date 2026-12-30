@@ -27,6 +27,7 @@ pub fn value_source<'a>(s: &'a str) -> IResult<&'a str, ValueSelector<'a>> {
             "text" => (s, ValueSelector::Text),
             "tail" => (s, ValueSelector::Tail),
             "name" => (s, ValueSelector::Name),
+            n if n.eq_ignore_ascii_case("node") => (s, ValueSelector::Node),
             _ => {
                 return Err(nom::Err::Error(nom::error::Error {
                     code: nom::error::ErrorKind::Tag,
